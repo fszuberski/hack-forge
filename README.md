@@ -10,6 +10,7 @@ Run `./java/gradlew -p java assemble` from the repository root.
 
 - [Multithreading refresher](java/multithreading/README.md) — theory and 32 hands-on concurrency exercises.
 - [Rate-limiter interview starter](java/interview-rate-limiter/README.md) — unfinished senior Java exercise with opt-in acceptance and test-repair tasks.
+- [Rate limiter: one-hour live-coding drill](java/interview-multithreading-rate-limiter/README.md) — start from empty Java sources, enforce per-client quotas under concurrency, and practice low-level design questions.
 - [Money-transfer interview starter](java/interview-money-transfer/README.md) — unsafe, unfinished PostgreSQL ledger exercise; Docker required for tests.
 
 ### Build It: 40-minute interview drills

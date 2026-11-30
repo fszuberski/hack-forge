@@ -15,6 +15,7 @@ include("interview-multithreading-ttl-cache")
 include("interview-multithreading-event-inbox")
 include("interview-multithreading-fx-quotes")
 include("interview-multithreading-auction")
+include("interview-multithreading-rate-limiter")
 
 dependencyResolutionManagement {
     versionCatalogs {
