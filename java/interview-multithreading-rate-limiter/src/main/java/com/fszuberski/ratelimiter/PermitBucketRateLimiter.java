@@ -32,9 +32,9 @@ public class PermitBucketRateLimiter {
     public Result tryAcquirePermit(UUID clientId) {
 
         while (true) {
-            var clientStateBefore = stateMap.computeIfAbsent(clientId, (_) -> new ClientState(maximumPermits, clock.instant()));
-
             var now = clock.instant();
+            var clientStateBefore = stateMap.computeIfAbsent(clientId, (_) -> new ClientState(maximumPermits, now));
+
             var elapsedSeconds = Duration.between(clientStateBefore.lastRefresh(), now).getSeconds();
             var permitsRemaining = (int) Math.min(maximumPermits, clientStateBefore.permitsRemaining() + (elapsedSeconds * TOKENS_REFRESHED_PER_SECOND));
 
@@ -47,8 +47,6 @@ public class PermitBucketRateLimiter {
                 return new Result(Decision.ALLOW, clientStateAfter.permitsRemaining());
             }
         }
-
-
     }
 
     private record ClientState(int permitsRemaining, Instant lastRefresh) {

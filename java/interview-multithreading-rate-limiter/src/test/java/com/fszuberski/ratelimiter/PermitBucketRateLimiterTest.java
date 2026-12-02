@@ -16,6 +16,8 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
@@ -167,6 +169,40 @@ class PermitBucketRateLimiterTest {
             assertEquals(1, result.permitsLeft());
         }
 
+        @RepeatedTest(100)
+        void shouldAllowOnlyOneRequestToObtainAPermitGivenOnePermitExists() {
+            // given
+            var clientId = UUID.randomUUID();
+            var rateLimiter = new PermitBucketRateLimiter(2);
+            // and: one permit remains
+            rateLimiter.tryAcquirePermit(clientId);
+
+            // when
+            Callable<Result> callable = () -> rateLimiter.tryAcquirePermit(clientId);
+            var callables = IntStream
+                    .rangeClosed(1, 20)
+                    .mapToObj(_ -> callable)
+                    .toList();
+
+            List<Result> callableResults = List.of();
+            try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+                callableResults = executor.invokeAll(callables)
+                        .stream()
+                        .map(PermitBucketRateLimiterTest.this::getFutureValue)
+                        .toList();
+            } catch (Exception e) {
+                fail("test setup failure");
+            }
+
+            // then
+            var grouped = callableResults.stream().collect(Collectors.groupingBy(Result::decision));
+
+            var allowed = grouped.get(Decision.ALLOW);
+            assertEquals(1, allowed.size());
+
+            var denied = grouped.get(Decision.DENY);
+            assertEquals(19, denied.size());
+        }
     }
 
     private <T> T getFutureValue(Future<T> future) {
