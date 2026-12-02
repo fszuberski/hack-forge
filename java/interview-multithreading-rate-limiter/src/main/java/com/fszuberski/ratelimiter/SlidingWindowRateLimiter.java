@@ -1,21 +1,21 @@
-package com.fszuberski.ratelimiter.slidingwindow;
+package com.fszuberski.ratelimiter;
 
 import java.time.Clock;
 import java.util.LinkedList;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class RateLimiter {
+public class SlidingWindowRateLimiter {
 
     private final int maximumPermits;
     private final Clock clock;
     private final ConcurrentHashMap<UUID, LinkedList<Long>> requestTimes;
 
-    public RateLimiter(int maximumPermits) {
+    public SlidingWindowRateLimiter(int maximumPermits) {
         this(maximumPermits, Clock.systemUTC());
     }
 
-    public RateLimiter(int maximumPermits, Clock clock) {
+    public SlidingWindowRateLimiter(int maximumPermits, Clock clock) {
         if (maximumPermits <= 0) {
             throw new IllegalArgumentException("maximumPermits must be a positive number");
         }
