@@ -1,4 +1,4 @@
-package com.fszuberski.ratelimiter;
+package com.fszuberski.ratelimiter.slidingwindow;
 
 import java.time.Clock;
 import java.util.LinkedList;

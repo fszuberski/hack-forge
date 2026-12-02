@@ -1,4 +1,4 @@
-package com.fszuberski.ratelimiter;
+package com.fszuberski.ratelimiter.slidingwindow;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.RepeatedTest;
