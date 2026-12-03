@@ -22,7 +22,7 @@ import java.util.stream.IntStream;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
-class RateLimiterTest {
+class SlidingWindowRateLimiterTest {
 
     @Nested
     class Constructor {
@@ -30,13 +30,13 @@ class RateLimiterTest {
         @ParameterizedTest
         @ValueSource(ints = {0, -1, -100, Integer.MIN_VALUE})
         void shouldThrowExceptionGivenMaximumPermitsPerSecondIsEqualToOrLessThan0(int value) {
-            assertThrows(IllegalArgumentException.class, () -> new RateLimiter(value));
+            assertThrows(IllegalArgumentException.class, () -> new SlidingWindowRateLimiter(value));
         }
 
         @ParameterizedTest
         @ValueSource(ints = {1, 100, Integer.MAX_VALUE})
         void shouldInstantiateInstance() {
-            var result = new RateLimiter(100);
+            var result = new SlidingWindowRateLimiter(100);
             assertNotNull(result);
         }
     }
@@ -50,7 +50,7 @@ class RateLimiterTest {
             // given
             var clientId1 = UUID.randomUUID();
             var clientId2 = UUID.randomUUID();
-            var rateLimiter = new RateLimiter(2);
+            var rateLimiter = new SlidingWindowRateLimiter(2);
             // and: client1 permits exhausted
             rateLimiter.tryAcquirePermit(clientId1);
             rateLimiter.tryAcquirePermit(clientId1);
@@ -65,7 +65,7 @@ class RateLimiterTest {
             try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
                 results = executor.invokeAll(callables)
                         .stream()
-                        .map(RateLimiterTest.this::getFutureResult)
+                        .map(SlidingWindowRateLimiterTest.this::getFutureResult)
                         .toList();
             } catch (Exception e) {
                 fail("test setup failure", e);
@@ -85,7 +85,7 @@ class RateLimiterTest {
         void shouldAllowOnlyOneRequestGivenMultipleConcurrentRequestsFromTheSameClient() {
             // given
             var clientId = UUID.randomUUID();
-            var rateLimiter = new RateLimiter(2);
+            var rateLimiter = new SlidingWindowRateLimiter(2);
             // and: one permit available
             rateLimiter.tryAcquirePermit(clientId);
 
@@ -99,7 +99,7 @@ class RateLimiterTest {
             try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
                 results = executor.invokeAll(callables)
                         .stream()
-                        .map(RateLimiterTest.this::getFutureResult)
+                        .map(SlidingWindowRateLimiterTest.this::getFutureResult)
                         .toList();
             } catch (Exception e) {
                 fail("test setup failure", e);
@@ -121,7 +121,7 @@ class RateLimiterTest {
             var now = Instant.now();
             var clock = Mockito.mock(Clock.class);
             var clientId1 = UUID.randomUUID();
-            var rateLimiter = new RateLimiter(2, clock);
+            var rateLimiter = new SlidingWindowRateLimiter(2, clock);
 
             // client1 request at t0
             when(clock.instant()).thenReturn(now);
@@ -142,14 +142,14 @@ class RateLimiterTest {
 
             // then
             assertEquals(Decision.ALLOW, result.decision());
-            assertEquals(1, result.quotaLeft());
+            assertEquals(1, result.permitsLeft());
         }
 
         @Test
         void shouldReturnAllowGivenPermitsExhaustedForAnotherClient() {
             // given
             var clientId1 = UUID.randomUUID();
-            var rateLimiter = new RateLimiter(2);
+            var rateLimiter = new SlidingWindowRateLimiter(2);
             // and: permits exhausted for client1
             rateLimiter.tryAcquirePermit(clientId1);
             rateLimiter.tryAcquirePermit(clientId1);
@@ -160,7 +160,7 @@ class RateLimiterTest {
 
             // then
             assertEquals(Decision.ALLOW, result.decision());
-            assertEquals(1, result.quotaLeft());
+            assertEquals(1, result.permitsLeft());
         }
 
         @Test
@@ -169,17 +169,17 @@ class RateLimiterTest {
             var clientId = UUID.randomUUID();
             var now = Instant.now();
             var clock = Mockito.mock(Clock.class);
-            var rateLimiter = new RateLimiter(2, clock);
+            var rateLimiter = new SlidingWindowRateLimiter(2, clock);
 
             when(clock.instant()).thenReturn(now);
             var preResult1 = rateLimiter.tryAcquirePermit(clientId);
             assertEquals(Decision.ALLOW, preResult1.decision());
-            assertEquals(1, preResult1.quotaLeft());
+            assertEquals(1, preResult1.permitsLeft());
 
             when(clock.instant()).thenReturn(now.plus(Duration.ofMillis(500)));
             var preResult2 = rateLimiter.tryAcquirePermit(clientId);
             assertEquals(Decision.ALLOW, preResult2.decision());
-            assertEquals(0, preResult2.quotaLeft());
+            assertEquals(0, preResult2.permitsLeft());
 
             // when
             when(clock.instant()).thenReturn(now.plus(Duration.ofMillis(1000)));
@@ -187,7 +187,7 @@ class RateLimiterTest {
 
             // then
             assertEquals(Decision.ALLOW, result.decision());
-            assertEquals(0, result.quotaLeft());
+            assertEquals(0, result.permitsLeft());
 
         }
 
@@ -197,17 +197,17 @@ class RateLimiterTest {
             var clientId = UUID.randomUUID();
             var now = Instant.now();
             var clock = Mockito.mock(Clock.class);
-            var rateLimiter = new RateLimiter(2, clock);
+            var rateLimiter = new SlidingWindowRateLimiter(2, clock);
 
             when(clock.instant()).thenReturn(now);
             var preResult1 = rateLimiter.tryAcquirePermit(clientId);
             assertEquals(Decision.ALLOW, preResult1.decision());
-            assertEquals(1, preResult1.quotaLeft());
+            assertEquals(1, preResult1.permitsLeft());
 
             when(clock.instant()).thenReturn(now.plus(Duration.ofMillis(500)));
             var preResult2 = rateLimiter.tryAcquirePermit(clientId);
             assertEquals(Decision.ALLOW, preResult2.decision());
-            assertEquals(0, preResult2.quotaLeft());
+            assertEquals(0, preResult2.permitsLeft());
 
             // when
             when(clock.instant()).thenReturn(now.plus(Duration.ofMillis(999)));
@@ -215,28 +215,28 @@ class RateLimiterTest {
 
             // then
             assertEquals(Decision.DENY, result.decision());
-            assertEquals(0, result.quotaLeft());
+            assertEquals(0, result.permitsLeft());
         }
 
         @Test
         void shouldReturnAllowGivenNoPreviousCallsForClient() {
             // given
             var clientId = UUID.randomUUID();
-            var rateLimiter = new RateLimiter(2);
+            var rateLimiter = new SlidingWindowRateLimiter(2);
 
             // when
             var result = rateLimiter.tryAcquirePermit(clientId);
 
             // then
             assertEquals(Decision.ALLOW, result.decision());
-            assertEquals(1, result.quotaLeft());
+            assertEquals(1, result.permitsLeft());
         }
 
         @RepeatedTest(1000)
         void shouldReturnDenyGivenPermitsDepletedForClient() {
             // given
             var clientId = UUID.randomUUID();
-            var rateLimiter = new RateLimiter(2);
+            var rateLimiter = new SlidingWindowRateLimiter(2);
 
             Callable<Result> callable = () -> rateLimiter.tryAcquirePermit(clientId);
             // when
@@ -244,7 +244,7 @@ class RateLimiterTest {
                 //noinspection ResultOfMethodCallIgnored
                 executor.invokeAll(List.of(callable, callable))
                         .stream()
-                        .map(RateLimiterTest.this::getFutureResult)
+                        .map(SlidingWindowRateLimiterTest.this::getFutureResult)
                         .toList();
 
             } catch (Exception e) {
@@ -255,7 +255,7 @@ class RateLimiterTest {
 
             // then
             assertEquals(Decision.DENY, result.decision());
-            assertEquals(0, result.quotaLeft());
+            assertEquals(0, result.permitsLeft());
         }
     }
 

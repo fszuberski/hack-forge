@@ -32,7 +32,7 @@ also runnable with `$JAVA_HOME/bin/java -jar ...`.
 ## Delivered vs. your work
 
 Delivered: JSON endpoints, a Boot-registered `OncePerRequestFilter`, a transport-free
-`RateLimiter` port and decision/settings records, an **allow-all** in-memory stub,
+`SlidingWindowRateLimiter` port and decision/settings records, an **allow-all** in-memory stub,
 and injected UTC `Clock`. There is no limiter state, algorithm, eviction, identity
 validation, or HTTP enforcement yet. Even requests with missing keys currently
 reach the controllers. The filter intentionally does not call the limiter yet.
@@ -104,7 +104,7 @@ guarantees:
 
 ## Candidate tasks
 
-1. Implement the chosen per-client algorithm behind `RateLimiter`, with
+1. Implement the chosen per-client algorithm behind `SlidingWindowRateLimiter`, with
    Clock-driven decisions and atomic state transitions.
 2. Complete the HTTP filter: scope, identity validation/normalization, shared
    quota, chain short-circuiting, and the 429/rounded-retry contract.
