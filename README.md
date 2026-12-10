@@ -28,6 +28,11 @@ Pick one brief, write a failing test for each new requirement, and open its `SOL
 | [Event inbox](java/interview-multithreading-event-inbox/README.md) | Requeue a claim without letting a stale worker acknowledge it. |
 | [FX quotes](java/interview-multithreading-fx-quotes/README.md) | Publish quotes in sequence and read consistent snapshots. |
 | [Auction](java/interview-multithreading-auction/README.md) | Decide which bids count when the auction closes. |
+| [Card holds](java/interview-multithreading-card-holds/README.md) | Reserve card funds and settle a capture racing a reversal. |
+| [Payout batches](java/interview-multithreading-payout-batches/README.md) | Drain a FIFO batch while producers and other drainers are active. |
+| [Merchant rankings](java/interview-multithreading-merchant-rankings/README.md) | Correct a purchase without exposing a partial leaderboard. |
+| [Price alerts](java/interview-multithreading-price-alerts/README.md) | Fire one-shot threshold alerts while cancellation races a price tick. |
+| [Statement feed](java/interview-multithreading-statement-feed/README.md) | Page through a stable statement while new entries arrive. |
 
 ### Revolut interview resources
 

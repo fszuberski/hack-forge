@@ -16,6 +16,11 @@ include("interview-multithreading-event-inbox")
 include("interview-multithreading-fx-quotes")
 include("interview-multithreading-auction")
 include("interview-multithreading-rate-limiter")
+include("interview-multithreading-card-holds")
+include("interview-multithreading-payout-batches")
+include("interview-multithreading-merchant-rankings")
+include("interview-multithreading-price-alerts")
+include("interview-multithreading-statement-feed")
 
 dependencyResolutionManagement {
     versionCatalogs {
