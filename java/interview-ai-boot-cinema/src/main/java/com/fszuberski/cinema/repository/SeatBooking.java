@@ -28,12 +28,23 @@ public class SeatBooking {
 
     protected SeatBooking() {}
 
-    public SeatBooking(String reference, String name, String showCode, int seatRow, int seatNumber) {
+    private SeatBooking(String reference, String name, String showCode, int seatRow, int seatNumber) {
+        if (name.isBlank() || name.length() > 50 || showCode.isBlank() || showCode.length() > 50) {
+            throw new InvalidBookingException();
+        }
+        if (seatRow < 1 || seatRow > 12 || seatNumber < 1 || seatNumber > 20) {
+            throw new InvalidBookingException();
+        }
         this.reference = reference;
         this.name = name;
         this.showCode = showCode;
         this.seatRow = seatRow;
         this.seatNumber = seatNumber;
+    }
+
+    public static SeatBooking create(String reference, String name, String showCode, String seatRow, String seatNumber) {
+        return new SeatBooking(reference, normalize(name), normalize(showCode),
+                parseCoordinate(seatRow), parseCoordinate(seatNumber));
     }
 
     public String getReference() {
@@ -58,5 +69,22 @@ public class SeatBooking {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    private static String normalize(String value) {
+        return value == null ? "" : value.strip();
+    }
+
+    private static int parseCoordinate(String value) {
+        var digits = normalize(value);
+        if (!digits.matches("[0-9]+")) {
+            throw new InvalidBookingException();
+        }
+
+        try {
+            return Integer.parseInt(digits);
+        } catch (NumberFormatException overflow) {
+            throw new InvalidBookingException();
+        }
     }
 }

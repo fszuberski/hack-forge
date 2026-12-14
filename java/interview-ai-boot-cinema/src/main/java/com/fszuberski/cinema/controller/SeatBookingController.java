@@ -2,6 +2,7 @@ package com.fszuberski.cinema.controller;
 
 import com.fszuberski.cinema.controller.dto.Confirmation;
 import com.fszuberski.cinema.controller.dto.CreateRequest;
+import com.fszuberski.cinema.repository.InvalidBookingException;
 import com.fszuberski.cinema.service.SeatBookingService;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -35,7 +36,7 @@ public class SeatBookingController {
 
     record ErrorResponse(String message) {}
 
-    @ExceptionHandler({NumberFormatException.class, DataIntegrityViolationException.class})
+    @ExceptionHandler({InvalidBookingException.class, DataIntegrityViolationException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     ErrorResponse invalidRequest() {
         return new ErrorResponse("Invalid booking");
