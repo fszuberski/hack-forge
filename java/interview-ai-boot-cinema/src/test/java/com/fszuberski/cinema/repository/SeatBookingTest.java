@@ -43,7 +43,7 @@ class SeatBookingTest {
         @ParameterizedTest
         @MethodSource("invalidDetails")
         void shouldRejectBookingGivenInvalidNameOrShowCode(String name, String show) {
-            // given: one missing, blank or oversized detail for a valid seat
+            // given: one missing, blank, oversized or noncanonical detail for a valid seat
             // when/then: no booking can be created with that detail
             assertThatThrownBy(() -> SeatBooking.create(reference, name, show, "3", "8"))
                     .isInstanceOf(InvalidBookingException.class);
@@ -83,7 +83,7 @@ class SeatBookingTest {
         }
 
         static Stream<Arguments> validDetails() {
-            var limit = "A".repeat(50);
+            var limit = "a".repeat(50);
             return Stream.of(
                     arguments("Ada", "noon", "Ada", "noon"),
                     arguments(" Ada ", "noon", "Ada", "noon"),
@@ -91,12 +91,17 @@ class SeatBookingTest {
                     arguments("Ada", "matinee", "Ada", "matinee"),
                     arguments("Ada", " matinee ", "Ada", "matinee"),
                     arguments("Ada", " " + limit + " ", "Ada", limit),
-                    arguments("Ada", "Evening Show", "Ada", "Evening Show"));
+                    arguments("Ada", "screen-2", "Ada", "screen-2"),
+                    arguments("Ada", "123", "Ada", "123"),
+                    arguments("Ada", " noon ", "Ada", "noon"));
         }
 
         static Stream<Arguments> invalidDetails() {
-            return Stream.of(null, "", "   ", "A".repeat(51))
+            var invalidText = Stream.of(null, "", "   ", "a".repeat(51))
                     .flatMap(value -> Stream.of(arguments(value, "noon"), arguments("Ada", value)));
+            var invalidSlugs = Stream.of("NOON", "evening show", "late_show", "-a", "a-", "a--b", "matinée")
+                    .map(show -> arguments("Ada", show));
+            return Stream.concat(invalidText, invalidSlugs);
         }
     }
 }

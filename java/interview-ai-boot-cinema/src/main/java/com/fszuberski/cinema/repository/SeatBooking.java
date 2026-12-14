@@ -20,6 +20,8 @@ public class SeatBooking {
     private String reference;
     private String name;
     private String showCode;
+    @Column(length = 50, nullable = false)
+    private String showCodeSlug;
     private int seatRow;
     private int seatNumber;
 
@@ -29,7 +31,8 @@ public class SeatBooking {
     protected SeatBooking() {}
 
     private SeatBooking(String reference, String name, String showCode, int seatRow, int seatNumber) {
-        if (name.isBlank() || name.length() > 50 || showCode.isBlank() || showCode.length() > 50) {
+        if (name.isBlank() || name.length() > 50 || showCode.length() > 50
+                || !showCode.matches("[a-z0-9]+(?:-[a-z0-9]+)*")) {
             throw new InvalidBookingException();
         }
         if (seatRow < 1 || seatRow > 12 || seatNumber < 1 || seatNumber > 20) {
@@ -38,6 +41,7 @@ public class SeatBooking {
         this.reference = reference;
         this.name = name;
         this.showCode = showCode;
+        this.showCodeSlug = showCode;
         this.seatRow = seatRow;
         this.seatNumber = seatNumber;
     }
@@ -57,6 +61,10 @@ public class SeatBooking {
 
     public String getShowCode() {
         return showCode;
+    }
+
+    public String getShowCodeSlug() {
+        return showCodeSlug;
     }
 
     public int getSeatRow() {

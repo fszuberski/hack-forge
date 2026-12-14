@@ -5,3 +5,7 @@ plugins {
 
 extra["drillDatabase"] = "mysql"
 apply(from = rootProject.file("gradle/boot-drill.gradle.kts"))
+
+dependencies {
+    testImplementation("org.flywaydb:flyway-core")
+}

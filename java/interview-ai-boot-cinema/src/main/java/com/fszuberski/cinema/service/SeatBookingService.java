@@ -23,7 +23,7 @@ public class SeatBookingService {
         var reference = UUID.randomUUID().toString().replace("-", "");
         var booking = SeatBooking
                 .create(reference, request.name(), request.showCode(), request.seatRow(), request.seatNumber());
-        return confirmation(repository.save(booking));
+        return confirmation(repository.reserve(booking));
     }
 
     public Optional<Confirmation> find(String reference) {
@@ -32,7 +32,7 @@ public class SeatBookingService {
 
     private Confirmation confirmation(SeatBooking saved) {
         return new Confirmation(saved.getReference(), saved.getName(),
-                saved.getShowCode(),
+                saved.getShowCodeSlug(),
                 String.valueOf(saved.getSeatRow()),
                 String.valueOf(saved.getSeatNumber()));
     }

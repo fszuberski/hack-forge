@@ -20,7 +20,8 @@ class SeatBookingServiceTest {
     void shouldReturnConfirmationGivenAnAvailableBooking() {
         // given: the store accepts this allocation
         var request = new CreateRequest("Ada", "matinee", "3", "8");
-        when(repository.save(any(SeatBooking.class))).thenAnswer(call -> call.getArgument(0));
+        when(repository.reserve(any(SeatBooking.class)))
+                .thenAnswer(call -> call.getArgument(0));
         var service = new SeatBookingService(repository);
 
         // when: a customer requests a booking
