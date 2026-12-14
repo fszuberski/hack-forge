@@ -1,0 +1,9 @@
+CREATE TABLE cabin_booking (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    reference VARCHAR(32) NOT NULL UNIQUE,
+    name VARCHAR(50) NOT NULL,
+    sailing VARCHAR(50) NOT NULL,
+    deck INT NOT NULL,
+    cabin INT NOT NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+);

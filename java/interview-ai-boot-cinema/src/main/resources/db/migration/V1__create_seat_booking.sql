@@ -1,0 +1,9 @@
+CREATE TABLE seat_booking (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    reference VARCHAR(32) NOT NULL UNIQUE,
+    name VARCHAR(50) NOT NULL,
+    show_code VARCHAR(50) NOT NULL,
+    seat_row INT NOT NULL,
+    seat_number INT NOT NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+);

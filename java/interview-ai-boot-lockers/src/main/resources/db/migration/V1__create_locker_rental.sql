@@ -1,0 +1,8 @@
+CREATE TABLE locker_rental (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    reference VARCHAR(32) NOT NULL UNIQUE,
+    name VARCHAR(50) NOT NULL,
+    station VARCHAR(50) NOT NULL,
+    locker_number INT NOT NULL,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+);

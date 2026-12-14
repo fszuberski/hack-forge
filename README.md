@@ -3,9 +3,13 @@
 ---
 Personal project for learning different programming languages and concepts. 
 
+## System design
+
+[Design It: Revolut senior engineer practice](system-design/README.md) — 10 one-hour whiteboard drills with candidate reports, editable Excalidraw diagrams and solution notes. Start with [physical card orders](system-design/interview-card-issuing/README.md).
+
 ## Java
 
-Requires a locally installed JDK 25.
+The [BVNK Spring Boot starters](#bvnk-spring-boot-interview-starters) use JDK 17 and Docker. The full Java build also requires a locally installed JDK 25.
 Run `./java/gradlew -p java assemble` from the repository root.
 
 - [Multithreading refresher](java/multithreading/README.md) — theory and 32 hands-on concurrency exercises.
@@ -42,6 +46,53 @@ Pick one brief, write a failing test for each new requirement, and open its `SOL
 - **Money transfer:** [Glassdoor live-coding question](https://www.glassdoor.com/Interview/Live-coding-exercise-to-implement-money-transfer-between-accounts-focus-on-perfomance-and-concurrency-discussion-on-how-t-QTN_7387323.htm), [candidate's Java implementation](https://github.com/micael-vicente/revolut-live-coding/blob/HEAD/src/main/java/mv/revolut/live/transferapp/BalanceTransferService.java), and [older backend assignment with concurrency review feedback](https://github.com/peshrus/revolut-interview-backend-2019#review-result-with-my-comments).
 - **Interview format:** [Glassdoor question on incremental requirements, concurrency, and TDD](https://www.glassdoor.com/Interview/Live-coding-exercise-with-focus-on-perfomance-and-concurrency-and-testing-bonus-for-using-tdd-Three-requirements-you-on-QTN_7387322.htm).
 - **Community practice:** [load balancer, URL shortener, and ledger exercises](https://github.com/virtyaluk/revolut_coding) and [Java 25 ledger, token-bucket, and TTL-cache katas](https://github.com/tabmadi/revolut-interview-prep). These are preparation resources, not an official question pool.
+
+### BVNK Spring Boot interview starters
+
+Seventeen original, partially implemented apps for the [Senior Backend Engineer, Onboarding role](https://job-boards.eu.greenhouse.io/bvnk/jobs/5025994101). The invitation specifies a Spring Boot download **60 minutes before** the interview, Java 17, Gradle, Docker and pair programming. Exercises 1–10 use Spring JDBC and PostgreSQL for onboarding scenarios.
+
+| Open before pairing | Open during pairing |
+|---|---|
+| 1. [Partner application intake](java/interview-ai-boot-intake/README.md) | [Live brief](java/interview-ai-boot-intake/INTERVIEW.md) |
+| 2. [Verification provider callbacks](java/interview-ai-boot-callbacks/README.md) | [Live brief](java/interview-ai-boot-callbacks/INTERVIEW.md) |
+| 3. [Evidence expiry checklist](java/interview-ai-boot-checklist/README.md) | [Live brief](java/interview-ai-boot-checklist/INTERVIEW.md) |
+| 4. [Manual review assignment](java/interview-ai-boot-claims/README.md) | [Live brief](java/interview-ai-boot-claims/INTERVIEW.md) |
+| 5. [Two-provider screening](java/interview-ai-boot-screening/README.md) | [Live brief](java/interview-ai-boot-screening/INTERVIEW.md) |
+| 6. [Partner case search](java/interview-ai-boot-search/README.md) | [Live brief](java/interview-ai-boot-search/INTERVIEW.md) |
+| 7. [Beneficial owner replacement](java/interview-ai-boot-owners/README.md) | [Live brief](java/interview-ai-boot-owners/INTERVIEW.md) |
+| 8. [Onboarding invitations](java/interview-ai-boot-invites/README.md) | [Live brief](java/interview-ai-boot-invites/INTERVIEW.md) |
+| 9. [Approval notifications](java/interview-ai-boot-outbox/README.md) | [Live brief](java/interview-ai-boot-outbox/INTERVIEW.md) |
+| 10. [Embedded customer batch import](java/interview-ai-boot-imports/README.md) | [Live brief](java/interview-ai-boot-imports/INTERVIEW.md) |
+
+**AI-assisted pair coding (11–15).** These five exercises borrow the booking-service structure and Jira-style workflow from a 2023 BVNK assessment. The tickets and AI review examples are original practice material. Each starter uses Spring Data JPA, Flyway and MySQL. Brief your assistant on one ticket, inspect its proposed change with the interviewer, then test a case you worked out independently.
+
+| Open before pairing | AI suggestion to evaluate during the live hour |
+|---|---|
+| 11. [Cinema seats](java/interview-ai-boot-cinema/README.md) | [Can a pre-insert lookup prevent double bookings?](java/interview-ai-boot-cinema/INTERVIEW.md) |
+| 12. [Station luggage lockers](java/interview-ai-boot-lockers/README.md) | [Will the proposed migration preserve repeat rentals?](java/interview-ai-boot-lockers/INTERVIEW.md) |
+| 13. [Tennis court schedule](java/interview-ai-boot-courts/README.md) | [Does the generated overlap query cover every boundary?](java/interview-ai-boot-courts/INTERVIEW.md) |
+| 14. [Workshop enrolment](java/interview-ai-boot-workshops/README.md) | [Does the generated race test actually prove the right outcome?](java/interview-ai-boot-workshops/INTERVIEW.md) |
+| 15. [Ferry cabin reservations](java/interview-ai-boot-cabins/README.md) | [Where does the proposed group booking commit?](java/interview-ai-boot-cabins/INTERVIEW.md) |
+
+**Larger AI-assisted sessions (16–17).** Each app has multiple business areas, overlapping API versions, a seeded MySQL database and a small live ticket. Start by tracing the exact request. Ask your assistant to justify which files it needs before letting it edit. Keep the live brief and solution outside its workspace.
+
+| Open before pairing | Production Java files | Open during pairing |
+|---|---:|---|
+| 16. [Partner Hub](java/interview-ai-boot-partner-hub/README.md) | 36 | [HUB-324 · Application resubmission](java/interview-ai-boot-partner-hub/INTERVIEW.md) |
+| 17. [Venue Ops](java/interview-ai-boot-venue-ops/README.md) | 35 | [OPS-681 · Group seat moves](java/interview-ai-boot-venue-ops/INTERVIEW.md) |
+
+**Simulate the download.** From `java/` run `./gradlew starterZip` to create all seventeen archives, or select one:
+
+```sh
+./gradlew :interview-ai-boot-intake:starterZip
+unzip interview-ai-boot-intake/build/distributions/interview-ai-boot-intake.zip -d ~/bvnk-intake-practice
+```
+
+Each ZIP includes a Gradle wrapper, sources, database schema, tests and a setup README. Extract into a fresh directory outside this repository. The live brief and solution stay here.
+
+**Prep hour:** Set the IDE project and Gradle JVM to JDK 17, confirm `docker info` works, and check browser screen sharing. Run `./gradlew test` and `./gradlew bootRun` in the extracted app. Testcontainers starts PostgreSQL 17 or MySQL 8.4 automatically. Try the README's curl example, trace one request and note questions for the interviewer. Use one app at a time on port 8080.
+
+**Live hour:** Open the matching brief and run `./gradlew interviewTest`. These opt-in tests intentionally fail on unfinished requirements. Agree on the first example with your interviewer. Give the assistant the current ticket and relevant files, then review and test one change at a time. Run both test tasks before the demo. Explain one AI suggestion you accepted, changed or rejected and show the evidence. Read `SOLUTION.md` after the session.
 
 ### BVNK: live coding with AI
 
