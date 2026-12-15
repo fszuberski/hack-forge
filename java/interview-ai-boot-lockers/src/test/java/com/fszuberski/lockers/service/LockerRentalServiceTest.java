@@ -14,13 +14,14 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class LockerRentalServiceTest {
-    @Mock LockerRentalRepository repository;
+    @Mock
+    LockerRentalRepository repository;
 
     @Test
     void shouldReturnConfirmationGivenAnAvailableBooking() {
         // given: the store accepts this allocation
         var request = new CreateRequest("Ada", "north", "4");
-        when(repository.save(any(LockerRental.class))).thenAnswer(call -> call.getArgument(0));
+        when(repository.reserve(any(LockerRental.class))).thenAnswer(call -> call.getArgument(0));
         var service = new LockerRentalService(repository);
 
         // when: a customer requests a booking
