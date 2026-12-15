@@ -34,14 +34,13 @@ public class LockerRentalService {
 
     @Transactional
     public boolean collect(String reference) {
-        var rental = repository.findByReference(reference);
-        rental.ifPresent(repository::delete);
-        return rental.isPresent();
+        return repository.markCollectedIfActive(reference) == 1 || repository.existsByReference(reference);
     }
 
     private Confirmation confirmation(LockerRental saved) {
         return new Confirmation(saved.getReference(), saved.getName(),
                 saved.getStation(),
-                String.valueOf(saved.getLockerNumber()));
+                String.valueOf(saved.getLockerNumber()),
+                saved.getState());
     }
 }
