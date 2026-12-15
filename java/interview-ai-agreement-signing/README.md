@@ -10,5 +10,3 @@ An application needs signatures from a set of opaque signer IDs on the currently
 4. **Replay a publication (10 min).** Publishing the current version with the same set of signers is a successful no-op. The same version with different signers, or any older version, is rejected unchanged. Replaying a publication after partial signing must not erase the existing signature. A previously returned unsigned list must remain unchanged.
 
 **Work with AI:** Ask it to propose the smallest data model. Test what happens if its equality check compares the outstanding signers with the original signers. Show the difference between “same offer” and “same progress” to the interviewer.
-
-[Solution debrief](SOLUTION.md)

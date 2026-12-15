@@ -26,4 +26,4 @@ Sketch the commits if cabin 8 is occupied and a group asks for 7–9. Ask AI to 
 
 **Final 5 minutes:** Demonstrate the rollback evidence and explain why the HTTP status alone was insufficient. Agree on a follow-up ticket for an unrelated defect.
 
-Run `./gradlew interviewTest` in the ZIP or `./gradlew :interview-ai-boot-cabins:interviewTest` from `java/`. The supplied examples start red. Add coverage for the remaining contract and run `test` too. [Debrief after the session](SOLUTION.md).
+Run `./gradlew interviewTest` in the ZIP or `./gradlew :interview-ai-boot-cabins:interviewTest` from `java/`. The supplied examples start red. Add coverage for the remaining contract and run `test` too.

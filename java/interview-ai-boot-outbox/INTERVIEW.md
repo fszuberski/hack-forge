@@ -9,4 +9,4 @@
 
 Ask AI whether the database transaction alone guarantees exactly one partner effect. Draw the point where a crash can still cause redelivery.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-outbox:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-outbox:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

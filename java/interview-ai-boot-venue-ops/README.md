@@ -33,6 +33,6 @@ Stop with Ctrl-C. Before pairing, trace one example from HTTP to storage. Find t
 
 ## Live AI-assisted session
 
-Open the matching `INTERVIEW.md` in hack-forge when the interviewer gives you the ticket. Keep `SOLUTION.md` outside your assistant's workspace. Use `./gradlew interviewTest` in the extracted build for the initially failing examples. Both test tasks require Docker.
+Open the matching `INTERVIEW.md` in hack-forge when the interviewer gives you the ticket. Use `./gradlew interviewTest` in the extracted build for the initially failing examples. Both test tasks require Docker.
 
 Try a read-only first prompt: “Trace this exact HTTP method and URL. Name the handler, the service it calls, the tables it writes and any other endpoints sharing that code. Cite file paths. Identify one tempting but unrelated path. Do not edit yet.” Check the answer against the mappings before giving the assistant a small change.

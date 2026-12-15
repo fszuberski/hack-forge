@@ -9,4 +9,4 @@
 
 Ask AI to mark where the transaction starts and ends, including the response read. Can a lock on the current owners protect an empty company?
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-owners:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-owners:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

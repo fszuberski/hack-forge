@@ -10,5 +10,3 @@ An operations engineer suspects missing webhooks. Compare two lists of historica
 4. **Scale while preserving the report (10 min).** Aim for one pass per input plus sorting the findings. Check an optimized implementation against a simple grouping/scanning oracle on small shuffled histories. For a larger fixture with 10,000 matching cases and one extra provider case, assert the single finding; explain runtime and space without a stopwatch threshold.
 
 **Work with AI:** Ask for an optimization only after the cutoff tests pass. Give the assistant the existing tests; keep one hand-calculated history for independent verification. Ask which property of its merge makes the result independent of input order.
-
-[Solution debrief](SOLUTION.md)

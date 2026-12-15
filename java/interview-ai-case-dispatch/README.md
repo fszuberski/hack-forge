@@ -10,5 +10,3 @@ Reviewers pull cases from one in-memory dispatcher. A busy partner must not mono
 4. **Handle repeat submissions (11 min).** Return `DUPLICATE` for a previously accepted `(partner, case)` pair, even after dispatch. Duplicates consume no turn and never make an inactive partner active. Two partners may use the same case ID. Target constant expected work per submission or dispatch, independent of the number of partners.
 
 **Work with AI:** Ask for the output order of a global FIFO queue and of the proposed scheduler on the same input. Hold back the test where a partner empties, submits a duplicate, and only later submits a new case. Check the sequence, not just the set of dispatched cases.
-
-[Solution debrief](SOLUTION.md)

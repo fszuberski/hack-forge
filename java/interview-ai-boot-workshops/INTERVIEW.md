@@ -24,4 +24,4 @@ Tell the interviewer which faulty implementations could pass. Ask AI to revise t
 
 **Final 5 minutes:** Demonstrate the revised test and identify the database operation protecting the last seats. Agree on a follow-up ticket for an unrelated defect.
 
-Run `./gradlew interviewTest` in the ZIP or `./gradlew :interview-ai-boot-workshops:interviewTest` from `java/`. The supplied examples start red. Add coverage for the remaining contract and run `test` too. [Debrief after the session](SOLUTION.md).
+Run `./gradlew interviewTest` in the ZIP or `./gradlew :interview-ai-boot-workshops:interviewTest` from `java/`. The supplied examples start red. Add coverage for the remaining contract and run `test` too.

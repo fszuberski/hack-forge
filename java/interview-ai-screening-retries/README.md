@@ -10,5 +10,3 @@ Implement a small in-memory runner for a single verification job. A synchronous 
 4. **Stop and inspect (12 min).** Three failed calls exhaust the job; a success on call three still wins. Expose status, calls actually made, and next due instant if waiting for a retry. Terminal jobs have no next due instant. Send the **same job ID** on every attempt so a provider can recognize a replay after a timeout.
 
 **Work with AI:** Ask the assistant to list call times for a late tick. Independently predict `t=0, 1, 10, 10, 13, 14` for the step-three scenario and check the fake's call log as well as the final state.
-
-[Solution debrief](SOLUTION.md)

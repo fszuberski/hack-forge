@@ -18,4 +18,4 @@ Before asking AI to critique that plan, draw the database operations for two req
 
 **Final 5 minutes:** Show the interviewer which guarantee you can demonstrate in MySQL. Explain one edit you made to the assistant's proposal and agree on a follow-up ticket for an unrelated defect.
 
-Run `./gradlew interviewTest` in the ZIP or `./gradlew :interview-ai-boot-cinema:interviewTest` from `java/`. The supplied examples start red. Add coverage for the remaining contract and run `test` too. [Debrief after the session](SOLUTION.md).
+Run `./gradlew interviewTest` in the ZIP or `./gradlew :interview-ai-boot-cinema:interviewTest` from `java/`. The supplied examples start red. Add coverage for the remaining contract and run `test` too.

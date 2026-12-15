@@ -9,4 +9,4 @@
 
 Have AI suggest a bulk insert. Check its mapping of repeated references back to their original indexes, including the first invalid row.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-imports:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-imports:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

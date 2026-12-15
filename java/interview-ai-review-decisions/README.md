@@ -10,5 +10,3 @@ Model one application in memory. An automated check proposes `CLEAR` or `REFER`;
 4. **Explain the history (13 min).** Expose an immutable ordered snapshot of accepted transitions: version, previous and next state, actor (`SYSTEM` or reviewer ID), and reason code (the proposal or decision). Rejections add no entries. A previously returned history must not grow when another decision is accepted. Reviewer IDs never equal `SYSTEM`.
 
 **Work with AI:** Ask it to enumerate legal transitions. Pick a transition it omitted or one it allowed too broadly and test it through the public API. Explain to an operations reviewer why yesterday's approval no longer applies using only the history.
-
-[Solution debrief](SOLUTION.md)

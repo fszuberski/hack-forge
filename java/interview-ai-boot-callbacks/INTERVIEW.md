@@ -9,4 +9,4 @@
 
 Ask AI for the shortest interleaving that breaks a separate read, comparison and unconditional update. Explain which part of your fix prevents it.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-callbacks:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-callbacks:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

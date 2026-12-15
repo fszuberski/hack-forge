@@ -45,7 +45,7 @@ plugins.withType<JavaPlugin> {
 
     tasks.register<Zip>("starterZip") {
         group = "distribution"
-        description = "Package a standalone project without the live brief or solution notes."
+        description = "Package a standalone project without the live brief."
         archiveFileName.set("${project.name}.zip")
         from(rootDir) {
             include("gradle/wrapper/*", "gradle/boot-drill.gradle.kts", "gradlew", "gradlew.bat")

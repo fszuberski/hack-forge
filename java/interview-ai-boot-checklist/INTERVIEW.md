@@ -9,4 +9,4 @@
 
 Have AI predict the result of taking the earliest date across every upload. Challenge it with overlapping replacements and a revoked future document.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-checklist:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-checklist:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

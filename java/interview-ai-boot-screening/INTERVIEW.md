@@ -9,4 +9,4 @@
 
 Ask AI for the truth table, then test a first-provider outage followed by a second-provider match. Discuss whether wrapping both calls in one catch block changes the answer.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-screening:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-screening:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

@@ -10,5 +10,3 @@ An onboarding team wants fewer manual reviews. Compare a baseline policy with a 
 4. **Make a decision (10 min).** Return `ADOPT` only for non-empty valid data, at least one fewer candidate review overall and **zero newly false-cleared cases**. Otherwise return `HOLD` for valid data, including empty data. Invalid data remains an error. Include both policies' counts so operations can explain the result.
 
 **Work with AI:** Ask the assistant to propose a rollout gate from aggregate counts, then give it the actual rule. Build a case where total false clears are unchanged and workload falls but the decision must still be `HOLD`. Demonstrate why inspecting IDs matters.
-
-[Solution debrief](SOLUTION.md)

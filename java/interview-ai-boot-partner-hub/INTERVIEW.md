@@ -15,5 +15,3 @@ Harbor replaced an address document after a reviewer requested changes. The dash
 **37–53 min · Commit once.** Success returns 200 with the existing response shape, state IN_REVIEW and revision incremented by one. Append one SUBMITTED event at the new revision atomically. Rejections write nothing. Two simultaneous submissions of the same eligible revision must produce one 200, one 409 and one event. Evidence does not change during this race.
 
 **53–60 min · Review and demo.** A proposed assistant patch reuses the upload-progress count and adds `@Transactional` to the submit method. Give one failing history and one concurrent schedule for that proposal. Demonstrate a case you kept out of the prompt. Run both test tasks and explain the scope of the final diff. Identify a separate follow-up if uploads can race submission.
-
-[Debrief after pairing](SOLUTION.md)

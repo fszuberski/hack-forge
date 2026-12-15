@@ -10,5 +10,3 @@ A review clock runs from `opened` up to `asOf` and pauses while waiting for evid
 4. **Report a breach (10 min).** Given a positive duration budget, report active time, remaining time (floored at zero) and whether active time is **strictly greater** than the budget. At exactly 30 active minutes on a 30-minute budget, remaining time is zero but there is no breach.
 
 **Work with AI:** Have the assistant propose a repair for a negative elapsed time. Withhold the incident above: the legacy result there is wrong but positive. Run it before accepting a fix that merely clamps negatives to zero.
-
-[Solution debrief](SOLUTION.md)

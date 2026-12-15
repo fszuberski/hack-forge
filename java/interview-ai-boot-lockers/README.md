@@ -30,4 +30,4 @@ Open the extracted project as the assistant's workspace. When pairing starts, tr
 
 > Trace a rental through create, collect and lookup. For each request, predict the HTTP response and rows remaining in MySQL. Cite the methods that support your prediction. No edits.
 
-Check its trace with curl before sharing the first ticket. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour, and `SOLUTION.md` for afterward.
+Check its trace with curl before sharing the first ticket. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour.

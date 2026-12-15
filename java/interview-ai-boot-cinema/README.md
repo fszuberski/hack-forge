@@ -30,4 +30,4 @@ Open the extracted project as the assistant's workspace. When pairing starts, tr
 
 > Trace one POST from `CreateRequest` to the stored seat. Cite the Java methods and deployed SQL constraints. Which guarantees come from Java and which from MySQL? Don't edit anything yet.
 
-Check its claims against the source before sharing the first ticket. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour, and `SOLUTION.md` for afterward.
+Check its claims against the source before sharing the first ticket. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour.

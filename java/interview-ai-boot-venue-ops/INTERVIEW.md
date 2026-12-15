@@ -15,5 +15,3 @@ A Friday party tried to move from floor seats 3–5 to box seats 5–7. The desk
 **37–53 min · Competing desks.** Two confirmed, unscanned groups moving to the same free block must produce one success and one conflict, with the loser retaining its old seats. Race equal-sized groups on the same performance using independent committed fixtures. Verify both allocations, not just status codes.
 
 **53–60 min · Review and demo.** An AI proposal checks availability, commits the release, then starts a new transaction for the inserts. Show a schedule where this fails. Demonstrate a case not given to the assistant, run both suites and explain one integration you deliberately left alone.
-
-[Debrief after pairing](SOLUTION.md)

@@ -30,4 +30,4 @@ Open the extracted project as the assistant's workspace. When pairing starts, tr
 
 > Compare the mocked enrolment service test with the controller integration test. Identify what each establishes about stored seats, workshop capacity and distinct members. Cite assertions, not test names. No edits.
 
-Compare its conclusions with the schema before sharing the first ticket. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour, and `SOLUTION.md` for afterward.
+Compare its conclusions with the schema before sharing the first ticket. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour.

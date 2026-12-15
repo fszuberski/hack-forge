@@ -30,4 +30,4 @@ Open the extracted project as the assistant's workspace. When pairing starts, tr
 
 > Trace one successful and one duplicate cabin request. Identify the Spring transaction boundary, the database constraint and the HTTP exception mapping. Separate what the tests prove from your predictions. No edits.
 
-Compare its trace with two calls to the existing endpoint. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour, and `SOLUTION.md` for afterward.
+Compare its trace with two calls to the existing endpoint. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour.

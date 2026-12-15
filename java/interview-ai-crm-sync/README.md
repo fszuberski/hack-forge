@@ -10,5 +10,3 @@ A worker reads an immutable, ordered feed of synthetic onboarding updates `(offs
 4. **Handle restarts (10 min).** Construct a new worker with only the feed, the same CRM and the caller's saved checkpoint. Replaying even from checkpoint 0 must converge to the same CRM state and number of applied updates. Assert delivery attempts separately from effects.
 
 **Work with AI:** Ask for a suggested checkpoint placement before showing it the timeout scenario. Review the proposal against both “timeout before apply” and “apply then timeout”. Explain which guarantee comes from the worker and which comes from the recipient.
-
-[Solution debrief](SOLUTION.md)

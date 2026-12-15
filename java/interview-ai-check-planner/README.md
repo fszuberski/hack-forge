@@ -10,5 +10,3 @@ A partner supplies a workflow as `check ID → set of prerequisite IDs`. Produce
 4. **Handle scale (10 min).** Plan a chain of 10,000 checks without stack overflow or rescanning every remaining check per wave. Test the number of waves and both endpoints. Explain the cost of visiting dependencies separately from sorting the results.
 
 **Work with AI:** Ask for two candidate approaches using only the input shape and requirements. Pick one and predict the result for `A: {}, B: {A}, Z: {}` before running it. Review whether the implementation distinguishes “starts now” from “became runnable during this wave”.
-
-[Solution debrief](SOLUTION.md)

@@ -10,5 +10,3 @@ For one synthetic business application, accept a directory of companies and peop
 4. **Validate the reachable directory (10 min).** Reject a cycle, missing owner, duplicate owner within one list, non-positive share, or direct shares totaling over 10,000. Return no partial report. Ignore unrelated companies. Assume the root exists, is a company, and there are at most 50 reachable nodes.
 
 **Work with AI:** Ask for a traversal that avoids repeated work. Draw the L/R/H case yourself and use it to test whether the proposal skips work or accidentally skips ownership.
-
-[Solution debrief](SOLUTION.md)

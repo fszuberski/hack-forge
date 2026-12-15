@@ -9,4 +9,4 @@
 
 Ask AI to propose a race test. Review whether both requests are in flight before either result is awaited and whether worker exceptions reach JUnit.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-claims:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-claims:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

@@ -10,5 +10,3 @@ A synthetic checklist names required checks. Each document lists the checks it c
 4. **Verify and scale (10 min).** Compare the coverage count against exhaustive search on fixtures of up to six checks and six documents. Also exercise a larger fixture: 100 checks each eligible for the same 99 documents. Cover 99 distinct checks without reusing a document. Don't run the exhaustive oracle on that fixture.
 
 **Work with AI:** Ask for a greedy strategy, then test it against a case in which keeping its first choice costs an otherwise coverable check. In review, distinguish checking the assignment's validity from checking its optimality.
-
-[Solution debrief](SOLUTION.md)

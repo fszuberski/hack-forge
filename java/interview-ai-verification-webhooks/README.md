@@ -27,5 +27,3 @@ A verification provider sends **snapshots**, not increments. Each contains a par
 4. **Notify on change (10 min).** Expose an ordered in-memory list of partner notifications. Emit one on the first snapshot or a status change, none for a higher revision with unchanged status (still advance the revision). A stale event, duplicate or conflict emits nothing. Assert the exact list after a mixed sequence.
 
 **Work with AI:** Give it the legacy methods and the incident trace. Ask it to predict the final state before suggesting edits. After its patch, invent a two-partner trace it hasn't seen and run it. Discuss what would need one database transaction if delivery and notification survived a restart.
-
-[Solution debrief](SOLUTION.md)

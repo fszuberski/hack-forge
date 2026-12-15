@@ -10,5 +10,3 @@ An embedded partner can delegate onboarding to a child partner. For this exercis
 4. **Replace a policy (11 min).** Upserting a partner replaces its parent and allowlist. Removing `DE` from R immediately changes Q's next decision. Mutating a caller-owned set after upsert must not change stored policy. Support a synthetic chain 10,000 levels deep.
 
 **Work with AI:** Ask for a decision trace rather than code on the first turn. Challenge a proposal to cache effective allowlists: which existing answer becomes stale after one edit? Use the held-out chain `Q denies → P → missing R` to check error precedence.
-
-[Solution debrief](SOLUTION.md)

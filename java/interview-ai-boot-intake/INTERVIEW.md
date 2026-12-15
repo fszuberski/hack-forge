@@ -9,4 +9,4 @@
 
 Ask AI to trace two concurrent requests through its proposed implementation. Identify what enforces uniqueness if both lookups return empty.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-intake:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-intake:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

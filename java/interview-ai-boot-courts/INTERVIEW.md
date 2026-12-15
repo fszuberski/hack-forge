@@ -23,4 +23,4 @@ Trace it with an existing booking `[540,630)`. Independently calculate the expec
 
 **Final 5 minutes:** Show a boundary test and explain how you addressed concurrent writes. Agree on a separate ticket for an unrelated defect.
 
-Run `./gradlew interviewTest` in the ZIP or `./gradlew :interview-ai-boot-courts:interviewTest` from `java/`. The supplied examples start red. Add coverage for the remaining contract and run `test` too. [Debrief after the session](SOLUTION.md).
+Run `./gradlew interviewTest` in the ZIP or `./gradlew :interview-ai-boot-courts:interviewTest` from `java/`. The supplied examples start red. Add coverage for the remaining contract and run `test` too.

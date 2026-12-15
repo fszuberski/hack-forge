@@ -74,7 +74,7 @@ Seventeen original, partially implemented apps for the [Senior Backend Engineer,
 | 14. [Workshop enrolment](java/interview-ai-boot-workshops/README.md) | [Does the generated race test actually prove the right outcome?](java/interview-ai-boot-workshops/INTERVIEW.md) |
 | 15. [Ferry cabin reservations](java/interview-ai-boot-cabins/README.md) | [Where does the proposed group booking commit?](java/interview-ai-boot-cabins/INTERVIEW.md) |
 
-**Larger AI-assisted sessions (16–17).** Each app has multiple business areas, overlapping API versions, a seeded MySQL database and a small live ticket. Start by tracing the exact request. Ask your assistant to justify which files it needs before letting it edit. Keep the live brief and solution outside its workspace.
+**Larger AI-assisted sessions (16–17).** Each app has multiple business areas, overlapping API versions, a seeded MySQL database and a small live ticket. Start by tracing the exact request. Ask your assistant to justify which files it needs before letting it edit. Keep the live brief outside its workspace.
 
 | Open before pairing | Production Java files | Open during pairing |
 |---|---:|---|
@@ -88,11 +88,11 @@ Seventeen original, partially implemented apps for the [Senior Backend Engineer,
 unzip interview-ai-boot-intake/build/distributions/interview-ai-boot-intake.zip -d ~/bvnk-intake-practice
 ```
 
-Each ZIP includes a Gradle wrapper, sources, database schema, tests and a setup README. Extract into a fresh directory outside this repository. The live brief and solution stay here.
+Each ZIP includes a Gradle wrapper, sources, database schema, tests and a setup README. Extract into a fresh directory outside this repository. The live brief stays here.
 
 **Prep hour:** Set the IDE project and Gradle JVM to JDK 17, confirm `docker info` works, and check browser screen sharing. Run `./gradlew test` and `./gradlew bootRun` in the extracted app. Testcontainers starts PostgreSQL 17 or MySQL 8.4 automatically. Try the README's curl example, trace one request and note questions for the interviewer. Use one app at a time on port 8080.
 
-**Live hour:** Open the matching brief and run `./gradlew interviewTest`. These opt-in tests intentionally fail on unfinished requirements. Agree on the first example with your interviewer. Give the assistant the current ticket and relevant files, then review and test one change at a time. Run both test tasks before the demo. Explain one AI suggestion you accepted, changed or rejected and show the evidence. Read `SOLUTION.md` after the session.
+**Live hour:** Open the matching brief and run `./gradlew interviewTest`. These opt-in tests intentionally fail on unfinished requirements. Agree on the first example with your interviewer. Give the assistant the current ticket and relevant files, then review and test one change at a time. Run both test tasks before the demo. Explain one AI suggestion you accepted, changed or rejected and show the evidence.
 
 ### BVNK: live coding with AI
 
@@ -116,7 +116,7 @@ Fifteen original Java drills for the **60-minute AI-assisted round** for the [Se
 | 14. [Evidence matching](java/interview-ai-evidence-matching/README.md) | Can the available documents cover every check without counting a document twice? |
 | 15. [Provider invoice](java/interview-ai-provider-invoice/README.md) | Does a volume discount apply to the whole invoice or only to checks above the threshold? |
 
-**How to rehearse:** Give your coding assistant the current task and synthetic examples; keep `SOLUTION.md` out of its context until the timer ends. Ask for a plan or counterexample before a patch. Predict the result of one case yourself, run it, and explain which suggestion you accepted or changed. Each module has a Gradle command, four tasks and a separate Java debrief. The only starter test checks JUnit/Mockito; you write the behavior tests. No model API or vendor account is needed.
+**How to rehearse:** Give your coding assistant the current task and synthetic examples. Ask for a plan or counterexample before a patch. Predict the result of one case yourself, run it, and explain which suggestion you accepted or changed. Each module has a Gradle command and four tasks. The only starter test checks JUnit/Mockito; you write the behavior tests. No model API or vendor account is needed.
 
 **What informed the format:**
 

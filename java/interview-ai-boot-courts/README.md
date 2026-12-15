@@ -30,4 +30,4 @@ Open the extracted project as the assistant's workspace. When pairing starts, tr
 
 > Follow a reservation through the controller, service and migrations. Which time fields are parsed, which are validated and which participate in uniqueness? Point to the exact code. No edits.
 
-Verify one assertion with a second request. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour, and `SOLUTION.md` for afterward.
+Verify one assertion with a second request. Keep `InterviewTest` and the repository's `INTERVIEW.md` for the live hour.

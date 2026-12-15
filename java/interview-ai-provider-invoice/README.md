@@ -10,5 +10,3 @@ A provider charges for completed identity checks. Compute an invoice from synthe
 4. **Explain the charge (10 min).** For each billed partner return units in each of the three tiers, the subtotal, and the invoice grand total. Order partner lines by ID. With 201 unique checks, a single line must read `(100,100,1)` and 5,010 cents. A partner with only out-of-month events has no line.
 
 **Work with AI:** Have the assistant translate the tariff into a formula. Before giving it your test cases, calculate the charge for 99, 100, 101 and 201 checks. Use both tier counts and subtotals to catch a retroactive discount or a threshold shared across partners.
-
-[Solution debrief](SOLUTION.md)

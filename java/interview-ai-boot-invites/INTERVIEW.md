@@ -9,4 +9,4 @@
 
 Ask AI for the order of the guards. Replay yesterday's successful redemption after the deadline and compare the entire receipt.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-invites:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-invites:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.

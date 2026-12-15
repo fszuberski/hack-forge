@@ -10,5 +10,3 @@ A document extractor has already run. Its output is a list of `(field, value, co
 4. **Explain the draft (10 min).** Return an immutable draft and one outcome per recognized field: `CUSTOMER`, `PREFILLED`, `CONFLICT` or `NO_EVIDENCE`. The outcome report contains only field names and codes, never document values. Unknown extractor fields don't appear anywhere. Assume the customer map contains only recognized keys.
 
 **Work with AI:** Give the assistant just the field contract and ask for a decision table before code. Withhold one case: a customer cleared a field for which two high-confidence values disagree. Write your own expected draft and outcome, then use them to review the generated merge.
-
-[Solution debrief](SOLUTION.md)

@@ -9,4 +9,4 @@
 
 Ask AI for a SQL predicate and test it using equal timestamps. Check whether each branch of the predicate preserves the partner filter.
 
-Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-search:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well. After pairing, see [solution notes](SOLUTION.md).
+Run `./gradlew interviewTest` in the extracted project or `./gradlew :interview-ai-boot-search:interviewTest` from `java/`. These acceptance examples start red and cover only part of the brief. Add the missing cases and rerun `test` as well.
