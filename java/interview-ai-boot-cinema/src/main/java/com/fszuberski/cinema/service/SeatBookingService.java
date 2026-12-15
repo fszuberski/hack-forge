@@ -21,21 +21,19 @@ public class SeatBookingService {
     @Transactional
     public Confirmation create(CreateRequest request) {
         var reference = UUID.randomUUID().toString().replace("-", "");
-        var booking = new SeatBooking(reference, request.name(),
-                request.showCode(),
-                Integer.parseInt(request.seatRow()),
-                Integer.parseInt(request.seatNumber()));
-        return confirmation(repository.save(booking));
-    }
-
-    private Confirmation confirmation(SeatBooking saved) {
-        return new Confirmation(saved.getReference(), saved.getName(),
-                saved.getShowCode(),
-                String.valueOf(saved.getSeatRow()),
-                String.valueOf(saved.getSeatNumber()));
+        var booking = SeatBooking
+                .create(reference, request.name(), request.showCode(), request.seatRow(), request.seatNumber());
+        return confirmation(repository.reserve(booking));
     }
 
     public Optional<Confirmation> find(String reference) {
         return repository.findFirstByReferenceStartingWith(reference).map(this::confirmation);
+    }
+
+    private Confirmation confirmation(SeatBooking saved) {
+        return new Confirmation(saved.getReference(), saved.getName(),
+                saved.getShowCodeSlug(),
+                String.valueOf(saved.getSeatRow()),
+                String.valueOf(saved.getSeatNumber()));
     }
 }
