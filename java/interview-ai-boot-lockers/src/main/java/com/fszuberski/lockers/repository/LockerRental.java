@@ -1,13 +1,12 @@
 package com.fszuberski.lockers.repository;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import java.time.LocalDateTime;
+import com.fszuberski.lockers.RentalState;
+import jakarta.persistence.*;
 import org.hibernate.annotations.Generated;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "locker_rental")
@@ -22,16 +21,23 @@ public class LockerRental {
     private String station;
     private int lockerNumber;
 
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(length = 9, nullable = false)
+    private RentalState state;
+
     @Generated
     private LocalDateTime createdAt;
 
-    protected LockerRental() {}
+    protected LockerRental() {
+    }
 
     public LockerRental(String reference, String name, String station, int lockerNumber) {
         this.reference = reference;
         this.name = name;
         this.station = station;
         this.lockerNumber = lockerNumber;
+        this.state = RentalState.ACTIVE;
     }
 
     public String getReference() {
@@ -48,6 +54,10 @@ public class LockerRental {
 
     public int getLockerNumber() {
         return lockerNumber;
+    }
+
+    public RentalState getState() {
+        return state;
     }
 
     public LocalDateTime getCreatedAt() {

@@ -4,10 +4,11 @@ import com.fszuberski.lockers.controller.dto.Confirmation;
 import com.fszuberski.lockers.controller.dto.CreateRequest;
 import com.fszuberski.lockers.repository.LockerRental;
 import com.fszuberski.lockers.repository.LockerRentalRepository;
-import java.util.Optional;
-import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Transactional(readOnly = true)
@@ -24,13 +25,7 @@ public class LockerRentalService {
         var booking = new LockerRental(reference, request.name().split(" ")[0],
                 request.station(),
                 Integer.parseInt(request.lockerNumber()));
-        return confirmation(repository.save(booking));
-    }
-
-    private Confirmation confirmation(LockerRental saved) {
-        return new Confirmation(saved.getReference(), saved.getName(),
-                saved.getStation(),
-                String.valueOf(saved.getLockerNumber()));
+        return confirmation(repository.reserve(booking));
     }
 
     public Optional<Confirmation> find(String reference) {
@@ -39,8 +34,13 @@ public class LockerRentalService {
 
     @Transactional
     public boolean collect(String reference) {
-        var rental = repository.findByReference(reference);
-        rental.ifPresent(repository::delete);
-        return rental.isPresent();
+        return repository.markCollectedIfActive(reference) == 1 || repository.existsByReference(reference);
+    }
+
+    private Confirmation confirmation(LockerRental saved) {
+        return new Confirmation(saved.getReference(), saved.getName(),
+                saved.getStation(),
+                String.valueOf(saved.getLockerNumber()),
+                saved.getState());
     }
 }
